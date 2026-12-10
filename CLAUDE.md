@@ -72,7 +72,7 @@ Phase avancée : flink/ (Managed Service for Apache Flink) remplace ou complète
 
 - Endpoint configurable via `JETSTREAM_URL` (consulter la doc officielle Bluesky pour l'URL à jour).
 - Filtrer côté serveur avec `wantedCollections` : commencer par `app.bsky.feed.post` seul (quelques dizaines d'événements/s), ajouter `app.bsky.feed.like` quand on veut du volume (plusieurs centaines/s).
-- Deux protocoles coexistent (détails dans `docs/context.md` § 4) : **v2 par défaut** (`/xrpc/network.bsky.jetstream.subscribeEvents`, curseur `seq` exact et inclusif, filtre `kinds=commit`) et v1 (`/subscribe`, curseur `time_us`). Le parser du producer normalise les deux (`producer/src/producer/events.py`).
+- Deux protocoles coexistent (détails dans le journal du README, « Jour 0 ») : **v2 par défaut** (`/xrpc/network.bsky.jetstream.subscribeEvents`, curseur `seq` exact et inclusif, filtre `kinds=commit`) et v1 (`/subscribe`, curseur `time_us`). Le parser du producer normalise les deux (`producer/src/producer/events.py`).
 - Chaque événement porte un horodatage (`time_us` en v1, `time` en v2) et un `seq`. **Le producer doit persister le dernier curseur** pour reprendre sans trou après une coupure, et tolérer des doublons autour de la reprise.
 - Clé de déduplication : `did` + `commit.collection` + `commit.rkey` + `commit.rev`.
 - L'event time est `time_us` (ou `record.createdAt` pour les posts), **jamais** l'heure d'arrivée dans le pipeline.

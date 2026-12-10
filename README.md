@@ -16,8 +16,8 @@ Kinesis Data Streams (provisionné, 1 shard)
         └──► Firehose ──► S3 Parquet (dt=/hour=) ──► Glue ──► Athena
 ```
 
-Les règles du projet sont dans [CLAUDE.md](CLAUDE.md) et le contexte de démarrage (compte AWS partagé,
-coûts, plan de travail) dans [docs/context.md](docs/context.md).
+Les règles du projet sont dans [CLAUDE.md](CLAUDE.md). Un guide des concepts du streaming est dans
+[docs/temps-reel-guide.md](docs/temps-reel-guide.md).
 
 ## État d'avancement
 
@@ -138,7 +138,7 @@ Les deux budgets **excluent les crédits**, sinon ils restent à 0 $ et n'alerte
 
 ## Actions manuelles restantes
 
-1. ~~Crédits relevés~~ : 144,80 $, free plan, fin vers le **2027-03-15** (voir `docs/context.md` § 1).
+1. ~~Crédits relevés~~ : 144,80 $, free plan, fin vers le **2027-03-15**.
 2. ~~Profil `bluesky-rt`~~ : fait.
 3. ~~`terraform apply` bootstrap + socle~~ : fait le 2026-12-10. **Confirmer les deux e-mails
    d'abonnement AWS Budgets.**
