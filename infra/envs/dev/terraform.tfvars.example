@@ -1,0 +1,8 @@
+# Copy to terraform.auto.tfvars (ignored by Git) and fill in.
+# Never commit an e-mail address or an IP: the repository is public.
+
+alert_email = "you@example.com"
+
+# account_budget_limit_usd     = 30
+# activate_cost_allocation_tag = true   # second apply, once tagged resources exist
+# streaming_enabled            = true   # only during work sessions (~0.015 $/h per shard)
