@@ -21,9 +21,14 @@ la première ligne de code.
 |---|---|
 | Compte | `165289615316` (créé pour la formation Jedha) |
 | Crédits initiaux | 200 $ |
-| Crédits restants | **À relever** dans Billing → Credits : `___ $` |
-| Date d'expiration | **À relever** dans Billing → Credits : `____-__-__` |
-| Type de plan | **À vérifier** : plan gratuit (free plan) ou payant (paid plan) |
+| Crédits restants | **144,80 $** (relevé le 2026-12-10) |
+| Date d'expiration | **~2027-03-15** (95 jours restants au 2026-12-10) |
+| Type de plan | **plan gratuit (free plan)** : « l'accès aux services AWS prendra fin lorsque vos crédits seront épuisés ou que votre période gratuite arrivera à son terme » |
+
+**[MàJ 2026-12-10]** Conséquence du free plan : la date du 2027-03-15 (ou l'épuisement des crédits)
+est une **limite dure**, puisque le compte perd l'accès aux services. Fin de projet (§ 8) à boucler
+**au plus tard vers le 2027-03-10**. Certains services peuvent être restreints en free plan : le premier
+`streaming_enabled=true` (Kinesis) et la phase 6 (Managed Flink) le confirmeront.
 
 Trois choses à vérifier **avant de commencer**, dans la console Billing :
 

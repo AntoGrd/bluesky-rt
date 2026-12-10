@@ -23,7 +23,7 @@ coûts, plan de travail) dans [docs/context.md](docs/context.md).
 
 | Phase | État |
 |---|---|
-| Jour 0 : dépôt, Terraform bootstrap + budgets, échantillon | code prêt, **apply à faire** |
+| Jour 0 : dépôt, Terraform bootstrap + budgets, échantillon | **fait** (apply le 2026-12-10) |
 | 1 : ingestion (producer → Kinesis) | producer fini et testé en `--dry-run` ; envoi réel vers Kinesis à faire |
 | 2 à 7 | à venir |
 
@@ -138,20 +138,16 @@ Les deux budgets **excluent les crédits**, sinon ils restent à 0 $ et n'alerte
 
 ## Actions manuelles restantes
 
-1. Relever dans Billing → Credits le **montant restant, la date d'expiration et le type de plan**,
-   puis compléter le § 1 de `docs/context.md`.
-2. Créer le **profil AWS `bluesky-rt`** (région us-east-1) et vérifier `aws sts get-caller-identity`.
-3. `terraform apply` du **bootstrap**, puis du socle `envs/dev` (après avoir renseigné `alert_email`).
-   Confirmer les abonnements e-mail des budgets.
+1. ~~Crédits relevés~~ : 144,80 $, free plan, fin vers le **2027-03-15** (voir `docs/context.md` § 1).
+2. ~~Profil `bluesky-rt`~~ : fait.
+3. ~~`terraform apply` bootstrap + socle~~ : fait le 2026-12-10. **Confirmer les deux e-mails
+   d'abonnement AWS Budgets.**
 4. Premier envoi réel : `apply -var streaming_enabled=true`, producer sans `--dry-run`, vérification
    dans Kinesis (`get-records`), puis `streaming_enabled=false`.
 5. Après la création de ressources taguées : `activate_cost_allocation_tag = true` puis apply.
-6. Créer le dépôt GitHub public et pousser (voir « Points ouverts »).
+6. Créer le dépôt GitHub public et pousser.
 
 ## Points ouverts
 
-- **Échantillons versionnés** : `data/samples/*.jsonl` contient des posts publics de vrais comptes
-  (DID, texte). Ce sont des données publiques, mais les republier dans un dépôt public mérite une décision :
-  les garder, les anonymiser (DID hachés, texte tronqué) ou les sortir du dépôt.
 - **Événements `delete`** : à compter ou non dans les volumes par minute (décision de la phase 3).
 - **Flink** : PyFlink ou Java (phase 6).
