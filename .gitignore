@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Producer runtime state
+.cursor*.json
+.cursor*.json.tmp
+
+# Terraform (the provider lock files .terraform.lock.hcl ARE versioned)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+*.auto.tfvars
+terraform.tfvars
+override.tf
+override.tf.json
+*_override.tf
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Data: only small samples under data/samples/ are versioned
+data/*
+!data/samples/
+data/samples/*
+!data/samples/*.jsonl
+!data/samples/README.md
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
